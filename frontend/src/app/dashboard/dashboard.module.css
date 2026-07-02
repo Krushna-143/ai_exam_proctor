@@ -1,0 +1,297 @@
+/* ═══ Dashboard Layout ═══ */
+
+.dashLayout {
+    display: flex;
+    min-height: calc(100vh - 64px);
+    position: relative;
+    z-index: 1;
+}
+
+/* ═══ Sidebar ═══ */
+.sidebar {
+    width: 200px;
+    padding: 20px 12px;
+    border-right: 1px solid var(--border);
+    background: rgba(10, 14, 26, 0.6);
+    backdrop-filter: blur(12px);
+    flex-shrink: 0;
+}
+
+.sidebarNav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebarLink {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+    font-family: var(--font-sans);
+}
+
+.sidebarLink:hover {
+    color: var(--text-primary);
+    background: rgba(99, 102, 241, 0.08);
+}
+
+.sidebarActive {
+    color: var(--accent) !important;
+    background: rgba(99, 102, 241, 0.12) !important;
+}
+
+/* ═══ Main Content ═══ */
+.main {
+    flex: 1;
+    padding: 0;
+    overflow-y: auto;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10, 14, 26, 0.4);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topbarTitle {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.topbarRight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sessionBadge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    background: rgba(100, 116, 139, 0.1);
+    border: 1px solid var(--border);
+}
+
+.sessionDot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+}
+
+.sessionActive .sessionDot {
+    background: var(--success);
+    animation: pulse 1.5s infinite;
+}
+
+/* ═══ Panels ═══ */
+.panel {
+    padding: 24px;
+    animation: fadeInUp 0.3s ease;
+}
+
+/* ═══ Stat Cards ═══ */
+.statCards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.statCard {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    backdrop-filter: blur(12px);
+}
+
+.statCardValue {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+}
+
+.statCardLabel {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+/* ═══ Dashboard Grid ═══ */
+.dashGrid {
+    display: grid;
+    grid-template-areas:
+        "video  gauge"
+        "chart  students";
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+/* ═══ Video ═══ */
+.videoContainer {
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.videoImg {
+    width: 100%;
+    border-radius: var(--radius);
+}
+
+.liveBadge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--danger);
+    animation: pulse 1.5s infinite;
+}
+
+/* ═══ Gauge ═══ */
+.gaugeContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.gaugeSvg {
+    width: 200px;
+}
+
+.gaugeValue {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    margin-top: -10px;
+}
+
+.gaugeLabel {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* ═══ Student List ═══ */
+.studentList {
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.studentItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.06);
+}
+
+.studentInfo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.studentAvatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: white;
+}
+
+.studentName {
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+/* ═══ Events ═══ */
+.eventsList {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.eventItem {
+    display: flex;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 4px;
+    font-size: 0.82rem;
+    border-left: 3px solid var(--text-muted);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.event_low {
+    border-left-color: #eab308;
+}
+
+.event_medium {
+    border-left-color: #f97316;
+}
+
+.event_high {
+    border-left-color: #ef4444;
+}
+
+.eventTime {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+/* ═══ Reports List ═══ */
+.reportItem {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(99, 102, 241, 0.06);
+    font-size: 0.88rem;
+}
+
+@media (max-width: 900px) {
+    .sidebar {
+        display: none;
+    }
+
+    .statCards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashGrid {
+        grid-template-areas: "video" "gauge" "chart" "students";
+        grid-template-columns: 1fr;
+    }
+}

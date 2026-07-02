@@ -1,0 +1,224 @@
+/* ═══ History Page ═══ */
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 24px;
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 32px;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.emptyCard {
+    text-align: center;
+    padding: 60px 32px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.emptyIcon {
+    font-size: 3rem;
+    margin-bottom: 16px;
+}
+
+.emptyCard h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.emptyCard p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* ═══ Session Cards ═══ */
+.sessionsList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sessionCard {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+    transition: all 0.2s ease;
+}
+
+.sessionCard:hover {
+    border-color: var(--border-hover);
+}
+
+.sessionMain {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    cursor: pointer;
+    gap: 20px;
+}
+
+.sessionLeft {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.sessionIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    border: 2px solid var(--text-muted);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.sessionId {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.sessionDate {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.sessionMeta {
+    display: flex;
+    gap: 24px;
+}
+
+.metaItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.metaValue {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.88rem;
+}
+
+.metaLabel {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.sessionActions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.expandArrow {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+/* ═══ Session Detail (expanded) ═══ */
+.sessionDetail {
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+    animation: fadeInUp 0.3s ease;
+}
+
+.reportGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 16px;
+}
+
+.reportSection {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius);
+    padding: 16px;
+}
+
+.reportSection h4 {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.infoGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+}
+
+.infoGrid>div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.infoLabel {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.studentReport {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.riskBar {
+    flex: 1;
+    min-width: 200px;
+}
+
+.riskBarLabel {
+    font-size: 0.82rem;
+    font-family: var(--font-mono);
+    margin-bottom: 4px;
+}
+
+.violations {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+    .sessionMain {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sessionMeta {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+}

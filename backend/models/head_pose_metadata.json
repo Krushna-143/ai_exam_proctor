@@ -1,0 +1,25 @@
+{
+  "model_name": "XGBoost",
+  "feature_columns": [
+    "yaw",
+    "pitch",
+    "roll",
+    "abs_yaw",
+    "abs_pitch",
+    "head_deviation",
+    "yaw_pitch_ratio",
+    "is_lateral"
+  ],
+  "classes": [
+    "forward",
+    "looking_down",
+    "looking_left",
+    "looking_right",
+    "looking_up"
+  ],
+  "test_accuracy": 0.9466666666666667,
+  "test_f1": 0.9468080692491437,
+  "training_samples": 3852,
+  "val_samples": 823,
+  "test_samples": 825
+}
